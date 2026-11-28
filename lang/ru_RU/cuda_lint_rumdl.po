@@ -1,0 +1,335 @@
+# rumdl linter plugin for CudaText with CudaLint integration.
+# Copyright (C) YEAR ORGANIZATION
+# ashed <ashed@ashed.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-11-28 19:13+0500\n"
+"PO-Revision-Date: 2026-11-28 19:30+0500\n"
+"Last-Translator: ashed <ashed@ashed.com>\n"
+"Language-Team: Russian <ru@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: linter.py:674
+msgid "Apply fixes to all Markdown files in:\n{}\n\nThis will modify files on disk. Continue?"
+msgstr "Применить исправления ко всем файлам Markdown в:\n{}\n\nЭто изменит файлы на диске. Продолжить?"
+
+#: linter.py:413
+msgid "ERROR: Failed to create rumdl config: {}"
+msgstr "ОШИБКА: не удалось создать конфигурацию rumdl: {}"
+
+#: linter.py:157
+msgid "ERROR: Failed to read rumdl config: {}"
+msgstr "ОШИБКА: не удалось прочитать конфигурацию rumdl: {}"
+
+#: linter.py:180
+msgid "ERROR: rumdl 'disable' must be array"
+msgstr "ОШИБКА: параметр 'disable' для rumdl должен быть массивом"
+
+#: linter.py:186
+msgid "ERROR: rumdl 'enable' must be array"
+msgstr "ОШИБКА: параметр 'enable' для rumdl должен быть массивом"
+
+#: linter.py:411
+msgid "Failed to create config:\n{}"
+msgstr "Не удалось создать конфигурацию:\n{}"
+
+#: linter.py:492
+msgid "Failed to get config:\n{}"
+msgstr "Не удалось получить конфигурацию:\n{}"
+
+#: linter.py:510
+msgid "Failed to get version:\n{}"
+msgstr "Не удалось получить версию:\n{}"
+
+#: linter.py:420
+msgid "Failed to open config file:\n{}"
+msgstr "Не удалось открыть файл конфигурации:\n{}"
+
+#: linter.py:475
+msgid "Failed to show output:\n{}"
+msgstr "Не удалось отобразить вывод:\n{}"
+
+#: linter.py:892
+msgid "INSTALLED VERSION:\nrumdl {}\n\n"
+msgstr "УСТАНОВЛЕННАЯ ВЕРСИЯ:\nrumdl {}\n\n"
+
+#: linter.py:142
+msgid "NOTE: Cannot locate bundled rumdl: {}"
+msgstr "ПРИМЕЧАНИЕ: не удалось найти встроенный rumdl: {}"
+
+#: linter.py:206
+msgid "NOTE: rumdl - Invalid disable codes: {}"
+msgstr "ПРИМЕЧАНИЕ: rumdl — недопустимые коды отключения: {}"
+
+#: linter.py:213
+msgid "NOTE: rumdl - Invalid enable codes: {}"
+msgstr "ПРИМЕЧАНИЕ: rumdl — недопустимые коды включения: {}"
+
+#: linter.py:193
+msgid "NOTE: rumdl - Invalid timeout '{}', using default: {}"
+msgstr "ПРИМЕЧАНИЕ: rumdl — недопустимый таймаут '{}', используется значение по умолчанию: {}"
+
+#: linter.py:140
+msgid "NOTE: rumdl not found in PATH or: {}"
+msgstr "ПРИМЕЧАНИЕ: rumdl не найден в PATH или по пути: {}"
+
+#: linter.py:460
+msgid "No output from rumdl."
+msgstr "Нет вывода от rumdl."
+
+#: linter.py:635
+#: linter.py:669
+msgid "Please save the file first."
+msgstr "Сначала сохраните файл."
+
+#: linter.py:274
+msgid "default rules"
+msgstr "правила по умолчанию"
+
+#: linter.py:810
+msgid "rumdl --fix error: {}"
+msgstr "Ошибка rumdl --fix: {}"
+
+#: linter.py:819
+msgid "rumdl --fix failed:\n{}"
+msgstr "Сбой rumdl --fix:\n{}"
+
+#: linter.py:815
+msgid "rumdl --fix timed out (>{})"
+msgstr "Превышено время ожидания rumdl --fix (>{})"
+
+#: linter.py:704
+msgid "rumdl Check --fix Results"
+msgstr "Результаты rumdl Check --fix"
+
+#: linter.py:653
+msgid "rumdl Check Results"
+msgstr "Результаты проверки rumdl"
+
+#: linter.py:489
+msgid "rumdl Effective Config"
+msgstr "Действующая конфигурация rumdl"
+
+#: linter.py:895
+msgid "rumdl Linter for CudaText\n\nFEATURES:\n- Auto-detection (PATH or bundled)\n- Configurable rules (TOML)\n- Support for enable/disable patterns\n- Multi-platform support\n- Diagnostic logging\n- Severity differentiation (error, warning, info)\n\nCONFIGURATION:\nAccess via: Options > Settings-plugins > rumdl > Config\n- timeout: Subprocess timeout in seconds (default: {})\n- disable: Rule codes to disable\n- enable: Rule codes to enable\nUses TOML format with [global] section\n\nPROJECT CONFIG (optional):\nrumdl automatically reads pyproject.toml or rumdl.toml\nfrom your project directory\n\nRULE SELECTION:\n- Specific codes: MD001, MD013, etc.\n- All rules: ALL\n\nINSTALLATION:\n- Windows: Download rumdl.exe from releases\n- Linux: curl -LsSf https://github.com/rvben/rumdl/blob/main/scripts/rumdl-action.sh | sh\n- macOS: brew install rumdl\n\n{}\nDOCUMENTATION:\nhttps://github.com/rvben/rumdl/docs/"
+msgstr "Линтер rumdl для CudaText\n\nВОЗМОЖНОСТИ:\n- Автоопределение (PATH или встроенная версия)\n- Настраиваемые правила (TOML)\n- Поддержка шаблонов включения/отключения\n- Кроссплатформенная поддержка\n- Диагностическое журналирование\n- Разделение по уровням серьёзности (error, warning, info)\n\nНАСТРОЙКА:\nОткрывается через: Options - Settings-plugins - rumdl - Config\n- timeout: Таймаут подпроцесса в секундах (по умолчанию: {})\n- disable: Коды правил для отключения\n- enable: Коды правил для включения\nИспользуется формат TOML с разделом [global]\n\nКОНФИГУРАЦИЯ ПРОЕКТА (необязательно):\nrumdl автоматически читает pyproject.toml или rumdl.toml\nиз каталога вашего проекта\n\nВЫБОР ПРАВИЛ:\n- Конкретные коды: MD001, MD013 и т. д.\n- Все правила: ALL\n\nУСТАНОВКА:\n- Windows: Скачайте rumdl.exe из релизов\n- Linux: curl -LsSf https://github.com/rvben/rumdl/blob/main/scripts/rumdl-action.sh | sh\n- macOS: brew install rumdl\n\n{}\nДОКУМЕНТАЦИЯ:\nhttps://github.com/rvben/rumdl/docs/"
+
+#: linter.py:507
+msgid "rumdl Version"
+msgstr "Версия rumdl"
+
+#: linter.py:428
+#: linter.py:630
+#: linter.py:664
+#: linter.py:717
+#: linter.py:765
+#: linter.py:826
+msgid "rumdl executable not found!"
+msgstr "Исполняемый файл rumdl не найден!"
+
+#: linter.py:445
+msgid "rumdl failed:\n{}"
+msgstr "Сбой rumdl:\n{}"
+
+#: linter.py:751
+msgid "rumdl fmt --diff"
+msgstr "rumdl fmt --diff"
+
+#: linter.py:745
+msgid "rumdl fmt --diff failed:\n{}"
+msgstr "Сбой rumdl fmt --diff:\n{}"
+
+#: linter.py:740
+msgid "rumdl fmt --diff timed out (>{})"
+msgstr "Превышено время ожидания rumdl fmt --diff (>{})"
+
+#: linter.py:872
+msgid "rumdl format error: {}"
+msgstr "Ошибка форматирования rumdl: {}"
+
+#: linter.py:882
+msgid "rumdl format failed:\n{}"
+msgstr "Сбой форматирования rumdl:\n{}"
+
+#: linter.py:878
+msgid "rumdl format timed out (>{})"
+msgstr "Превышено время ожидания форматирования rumdl (>{})"
+
+#: linter.py:441
+msgid "rumdl timed out (>{})"
+msgstr "Превышено время ожидания rumdl (>{})"
+
+#: linter.py:275
+msgid "rumdl: Active with {}"
+msgstr "rumdl: активен ({})"
+
+#: linter.py:753
+#: linter.py:861
+msgid "rumdl: Already formatted"
+msgstr "rumdl: уже отформатировано"
+
+#: linter.py:805
+msgid "rumdl: Applied fixes ({} to undo)"
+msgstr "rumdl: исправления применены ({} для отмены)"
+
+#: linter.py:534
+msgid "rumdl: Applying changes - Fast path ({} lines)"
+msgstr "rumdl: применение изменений — быстрый путь ({} строк)"
+
+#: linter.py:523
+msgid "rumdl: Applying changes - No changes (skipped)"
+msgstr "rumdl: применение изменений — изменений нет (пропущено)"
+
+#: linter.py:558
+msgid "rumdl: Applying changes - Slow path (Myers diff: {} -> {} lines)"
+msgstr "rumdl: применение изменений — медленный путь (Myers diff: {} - {} строк)"
+
+#: linter.py:246
+msgid "rumdl: Command: {}"
+msgstr "rumdl: команда: {}"
+
+#: linter.py:409
+msgid "rumdl: Created default config: {}"
+msgstr "rumdl: создана конфигурация по умолчанию: {}"
+
+#: linter.py:695
+msgid "rumdl: File changed on disk — reload manually to see fixes"
+msgstr "rumdl: файл на диске изменён — перезагрузите вручную, чтобы увидеть исправления"
+
+#: linter.py:800
+msgid "rumdl: File has syntax errors - cannot apply fixes"
+msgstr "rumdl: в файле есть синтаксические ошибки — невозможно применить исправления"
+
+#: linter.py:868
+msgid "rumdl: File has syntax errors - cannot format"
+msgstr "rumdl: в файле есть синтаксические ошибки — невозможно отформатировать"
+
+#: linter.py:706
+msgid "rumdl: Fixes applied"
+msgstr "rumdl: исправления применены"
+
+#: linter.py:859
+msgid "rumdl: Formatted ({} to undo)"
+msgstr "rumdl: отформатировано ({} для отмены)"
+
+#: linter.py:128
+msgid "rumdl: Found in PATH: {}"
+msgstr "rumdl: найдено в PATH: {}"
+
+#: linter.py:216
+msgid "rumdl: Loaded disable codes: {}"
+msgstr "rumdl: загружены коды отключения: {}"
+
+#: linter.py:218
+msgid "rumdl: Loaded enable codes: {}"
+msgstr "rumdl: загружены коды включения: {}"
+
+#: linter.py:105
+msgid "rumdl: No config found, using default rules"
+msgstr "rumdl: конфигурация не найдена, используются правила по умолчанию"
+
+#: linter.py:807
+msgid "rumdl: No fixes needed"
+msgstr "rumdl: исправления не требуются"
+
+#: linter.py:651
+msgid "rumdl: No issues found"
+msgstr "rumdl: проблем не обнаружено"
+
+#: linter.py:417
+msgid "rumdl: Opened config file: {}"
+msgstr "rumdl: открыт файл конфигурации: {}"
+
+#: linter.py:137
+msgid "rumdl: Using bundled version: {}"
+msgstr "rumdl: используется встроенная версия: {}"
+
+#: /cuda_lint_rumdl/linter.py:880
+msgid ""
+"rumdl Linter for CudaText\n"
+"\n"
+"FEATURES:\n"
+"- Auto-detection (PATH or bundled)\n"
+"- Configurable rules (TOML)\n"
+"- Support for enable/disable patterns\n"
+"- Multi-platform support\n"
+"- Diagnostic logging\n"
+"- Severity differentiation (error, warning, info)\n"
+"\n"
+"CONFIGURATION:\n"
+"Access via: Options -> Plugins -> Rumdl -> Show effective Config\n"
+"- timeout: Subprocess timeout in seconds (default: {})\n"
+"- disable: Rule codes to disable\n"
+"- enable: Rule codes to enable\n"
+"Uses TOML format with [global] section\n"
+"\n"
+"PROJECT CONFIG (optional):\n"
+"rumdl automatically reads pyproject.toml or rumdl.toml\n"
+"from your project directory\n"
+"\n"
+"RULE SELECTION:\n"
+"- Specific codes: MD001, MD013, etc.\n"
+"- All rules: ALL\n"
+"\n"
+"INSTALLATION:\n"
+"- Windows: Download rumdl.exe from releases\n"
+"- Linux: curl -LsSf https://github.com/rvben/rumdl/blob/main/scripts/rumdl-action.sh | sh\n"
+"- macOS: brew install rumdl\n"
+"\n"
+"{}\n"
+"DOCUMENTATION:\n"
+"https://github.com/rvben/rumdl/docs/"
+msgstr ""
+"Линтер rumdl для CudaText\n"
+"\n"
+"ВОЗМОЖНОСТИ:\n"
+"- Автоопределение (PATH или встроенная версия)\n"
+"- Настраиваемые правила (TOML)\n"
+"- Поддержка шаблонов включения/отключения\n"
+"- Кроссплатформенная поддержка\n"
+"- Диагностическое журналирование\n"
+"- Разделение по уровням серьёзности (error, warning, info)\n"
+"\n"
+"НАСТРОЙКА:\n"
+"Открывается через: Options -> Plugins -> Rumdl -> Show effective Config\n"
+"- timeout: Таймаут подпроцесса в секундах (по умолчанию: {})\n"
+"- disable: Коды правил для отключения\n"
+"- enable: Коды правил для включения\n"
+"Используется формат TOML с разделом [global]\n"
+"\n"
+"КОНФИГУРАЦИЯ ПРОЕКТА (необязательно):\n"
+"rumdl автоматически читает pyproject.toml или rumdl.toml\n"
+"из каталога вашего проекта\n"
+"\n"
+"ВЫБОР ПРАВИЛ:\n"
+"- Конкретные коды: MD001, MD013 и т. д.\n"
+"- Все правила: ALL\n"
+"\n"
+"УСТАНОВКА:\n"
+"- Windows: Скачайте rumdl.exe из релизов\n"
+"- Linux: curl -LsSf https://github.com/rvben/rumdl/blob/main/scripts/rumdl-action.sh | sh\n"
+"- macOS: brew install rumdl\n"
+"\n"
+"{}\n"
+"ДОКУМЕНТАЦИЯ:\n"
+"https://github.com/rvben/rumdl/docs/"
+
+#: linter.py:267
+msgid "{} disabled rule"
+msgid_plural "{} disabled rules"
+msgstr[0] "{} отключённое правило"
+msgstr[1] "{} отключённых правила"
+msgstr[2] "{} отключённых правил"
+
+#: linter.py:259
+msgid "{} enabled rule"
+msgid_plural "{} enabled rules"
+msgstr[0] "{} включённое правило"
+msgstr[1] "{} включённых правила"
+msgstr[2] "{} включённых правил"

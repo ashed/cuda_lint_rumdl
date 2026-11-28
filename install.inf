@@ -1,37 +1,73 @@
 [info]
 title=Linter for Markdown, using rumdl
-desc=Lints Markdown texts using rumdl
+desc=Lints and formats Markdown texts using the rumdl linter (via CudaLint)
 type=cudatext-plugin
 subdir=cuda_lint_rumdl
 homepage=https://github.com/ashed/cuda_lint_rumdl
 author=ashed
 
+; ------------------------------------------------------------------
+; Actions on the current Markdown buffer
+; ------------------------------------------------------------------
+
 [item1]
 section=commands
-caption=rumdl\Config
-method=config
-menu=o
+caption=Rumdl\Fix current file
+method=fix_file
+lexers=Markdown
 
 [item2]
 section=commands
-caption=rumdl\Fix current file
-method=fix_file
+caption=Rumdl\Format current file
+method=format_file
 lexers=Markdown
 
 [item3]
 section=commands
-caption=rumdl\Fix current file (unsafe)
-method=fix_file_unsafe
+caption=Rumdl\Format preview (diff)
+method=format_preview
 lexers=Markdown
+
+; ------------------------------------------------------------------
+; Directory-wide actions (operate on the file's folder)
+; ------------------------------------------------------------------
 
 [item4]
 section=commands
-caption=rumdl\Format current file
-method=format_file
-lexers=Markdown
+caption=Rumdl\Check directory
+method=check_directory
 
 [item5]
 section=commands
-caption=rumdl\Help
+caption=Rumdl\Check directory (fix)
+method=check_directory_fix
+
+; ------------------------------------------------------------------
+; Diagnostics
+; ------------------------------------------------------------------
+
+[item6]
+section=commands
+caption=Rumdl\Show version
+method=show_version
+
+[item7]
+section=commands
+caption=Rumdl\Show effective config
+method=show_effective_config
+
+; ------------------------------------------------------------------
+; Options menu (config and help)
+; ------------------------------------------------------------------
+
+[item8]
+section=commands
+caption=Rumdl\Edit plugin config
+method=config
+menu=o
+
+[item9]
+section=commands
+caption=Rumdl\Help
 method=help
 menu=o

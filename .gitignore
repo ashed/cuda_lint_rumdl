@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+# CudaText
+.cuda-proj
+
 # Distribution / packaging
 .Python
 build/
@@ -53,7 +56,6 @@ cover/
 
 # Translations
 *.mo
-*.pot
 
 # Django stuff:
 *.log
@@ -203,8 +205,11 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
-# Ruff stuff:
+# Ruff cache:
 .ruff_cache/
+
+# Rumdl cache
+.rumdl_cache/
 
 # PyPI configuration file
 .pypirc
