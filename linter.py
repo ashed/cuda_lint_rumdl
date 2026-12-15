@@ -9,14 +9,7 @@ import subprocess
 import tempfile
 from types import MappingProxyType
 
-# TOML parser: tomllib (3.11+), fallback to tomli or toml
-try:
-    import tomllib
-except ImportError:
-    try:
-        import tomli as tomllib
-    except ImportError:
-        import toml as tomllib
+from . import tomli as tomllib
 
 import cudatext_cmd as cmds
 from cuda_lint import Linter
@@ -51,7 +44,7 @@ class Rumdl(Linter):
         "timeout": DEFAULT_TIMEOUT,
     })
 
-    syntax = 'markdown'
+    syntax = 'Markdown'
     CONFIG_FILE = 'rumdl.toml'
 
     DEFAULT_CONFIG = MappingProxyType({
@@ -61,15 +54,16 @@ class Rumdl(Linter):
             "MD033",
             "MD041",
         ),
-        "select": (
-            "MD001",
-            "MD003",
-            "MD004",
-            "MD022",
-            "MD025",
-            "MD032",
-            "MD047",
-        ),
+        ### commented by AlexeyT to show more errors on sample files
+        # "select": (
+        #     "MD001",
+        #     "MD003",
+        #     "MD004",
+        #     "MD022",
+        #     "MD025",
+        #     "MD032",
+        #     "MD047",
+        # ),
     })
 
     executable = 'rumdl'
@@ -103,11 +97,14 @@ class Rumdl(Linter):
 
         if not self.ignore_codes and not self.select_codes:
             print(_("rumdl: No config found, using default rules"))
+            # block disabled by AlexeyT to see some errors with sample files
+            '''
             self.select_codes = [
                 'MD001', 'MD011', 'MD024', 'MD025', 'MD042',
                 'MD045', 'MD051', 'MD057', 'MD066', 'MD068',
             ]
             self.ignore_codes = []
+            '''
 
         self.executable = self.rumdl_path
         self.cmd = self.build_cmd()
@@ -230,6 +227,7 @@ class Rumdl(Linter):
         """
         cmd = [
             self.rumdl_path,
+            "--color", "never",
             "check",
             "--output-format=concise",
         ]
@@ -309,6 +307,7 @@ class Rumdl(Linter):
         try:
             result = subprocess.run(
                 [self.rumdl_path, "--version"],
+                encoding='utf-8',
                 capture_output=True,
                 text=True,
                 timeout=5,
@@ -431,6 +430,7 @@ class Command:
         try:
             return subprocess.run(
                 [linter.rumdl_path] + args,
+                encoding='utf-8',
                 capture_output=True,
                 text=True,
                 timeout=linter.timeout,
@@ -448,7 +448,7 @@ class Command:
 
     def _get_working_dir(self):
         """Get directory of the current file (or None if unsaved)."""
-        filename = ed.get_filename()
+        filename = ed.get_prop(PROP_FN, '')
         if filename:
             return os.path.dirname(filename)
         return None
@@ -724,11 +724,12 @@ class Command:
             cmd.extend(['--enable', ','.join(linter.select_codes)])
         if linter.ignore_codes:
             cmd.extend(['--disable', ','.join(linter.ignore_codes)])
-        cmd.extend(['--stdin-filename', ed.get_filename() or 'untitled.md'])
+        cmd.extend(['--stdin-filename', ed.get_prop(PROP_FN, '') or 'untitled.md'])
 
         try:
             result = subprocess.run(
                 cmd,
+                encoding='utf-8',
                 input=code,
                 capture_output=True,
                 text=True,
@@ -776,12 +777,13 @@ class Command:
             cmd.extend(['--disable', ','.join(linter.ignore_codes)])
 
         cmd.extend(
-            ['--stdin-filename', ed.get_filename() or 'untitled.md']
+            ['--stdin-filename', ed.get_prop(PROP_FN, '') or 'untitled.md']
         )
 
         try:
             result = subprocess.run(
                 cmd,
+                encoding='utf-8',
                 input=code,
                 capture_output=True,
                 text=True,
@@ -837,12 +839,13 @@ class Command:
             cmd.extend(['--disable', ','.join(linter.ignore_codes)])
 
         cmd.extend(
-            ['--stdin-filename', ed.get_filename() or 'untitled.md']
+            ['--stdin-filename', ed.get_prop(PROP_FN, '') or 'untitled.md']
         )
 
         try:
             result = subprocess.run(
                 cmd,
+                encoding='utf-8',
                 input=code,
                 capture_output=True,
                 text=True,
