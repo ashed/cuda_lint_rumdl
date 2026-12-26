@@ -1,4 +1,11 @@
-2026-11-28--19:25:57
+2026.12.15 (by Alexey T. and @badrelmers)
+- fix: 'tomli' module was needed to support Python 3.8
+- fix: avoid deprecated api get_filename()
+- fix: force encoding='utf-8' to support Windows
+- fix: syntax must be 'Markdown' in ok casing
+* change: don't pass white list of rules to tool, if no config exists
+
+2026.11.28
 * refactoring
 
 2026.08.08
